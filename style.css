@@ -5,13 +5,21 @@
     font-family: "Inter", sans-serif;
 }
 
-
 body {
     margin: 0;
     box-sizing: border-box;
     background-color: rgb(0, 0, 0);
+    color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     transition: 0.5s;
+}
+
+/* Cards de Skills: branco no modo escuro, preto no modo claro */
+#skills .card,
+#skills .card .card-title,
+#skills .card h6,
+#skills .card span {
+    color: #ffffff;
 }
 
 body.light-mode {
@@ -22,11 +30,17 @@ body.light-mode {
 body.light-mode .card {
     background-color: #ffffff !important;
     color: #000000 !important;
-    border-color: #ffffff !important;
+    border-color: #0d6efd !important;
 }
 
-/* Animação do delay nos elementos ao scrollar*/
+body.light-mode #skills .card,
+body.light-mode #skills .card .card-title,
+body.light-mode #skills .card h6,
+body.light-mode #skills .card span {
+    color: #000000 !important;
+}
 
+/* Animação do delay nos elementos ao scrollar */
 .revelar {
     opacity: 0;
     transform: translateY(30px);
@@ -38,8 +52,47 @@ body.light-mode .card {
     transform: translateY(0);
 }
 
+.revelar {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
 
-/* Cores do Light Mode*/
+.revelar.ativo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Cascata suave nos cards de Skills */
+#hab_container .col {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: var(--delay, 0ms);
+    will-change: opacity, transform;
+}
+
+#skills.ativo #hab_container .col,
+#hab_container .col.ativo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+
+    .revelar,
+    #hab_container .col {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Cores do Light Mode */
 body.light-mode,
 body.light-mode p,
 body.light-mode h1,
@@ -56,18 +109,15 @@ body.light-mode .text-light {
 body.light-mode .border,
 body.light-mode .border-primary,
 body.light-mode .border-secondary,
-body.light-mode .card,
 body.light-mode #modal_contato,
 body.light-mode .trilho,
 body.light-mode a {
     border-color: #0d6efd !important;
-    /* Mantém a borda azul destacada */
 }
 
 /* Força a cor visível nos ícones no Modo Claro */
 body.light-mode .bi {
     color: #0d6efd !important;
-    /* Cor azul do Bootstrap */
 }
 
 #conteiner {
@@ -77,7 +127,7 @@ body.light-mode .bi {
     border-image: linear-gradient(to right, rgb(0, 132, 255), rgb(255, 255, 255)) 1;
 }
 
-#foto_port{
+#foto_port {
     border-radius: 100px;
 }
 
@@ -88,18 +138,14 @@ body.light-mode .bi {
 }
 
 .navbar-nav .nav-link:hover {
-
     color: #0084ff;
-
 }
-
 
 #title {
     color: white;
     border-bottom: rgb(0, 132, 255) solid 2px;
     border-image: linear-gradient(to right, rgb(0, 132, 255), rgb(255, 255, 255)) 1;
 }
-
 
 .trilho {
     width: 80px;
@@ -111,7 +157,6 @@ body.light-mode .bi {
     flex-shrink: 0;
     transition: background-color 0.4s ease, border-color 0.4s ease;
 }
-
 
 .indicador {
     width: 22px;
@@ -140,6 +185,30 @@ body.light-mode .bi {
     transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
 }
 
+body:not(.light-mode) .trilho,
+body.dark-mode .trilho {
+    background-color: #080000 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+body:not(.light-mode) .trilho .indicador,
+body.dark-mode .trilho .indicador {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Trilho no modo claro */
+body.light-mode .trilho {
+    background-color: #1f1f1f !important;
+    border: 2px solid #0d6efd !important;
+}
+
+body.light-mode .trilho .indicador {
+    transform: translateX(48px);
+    background-color: #ffffff;
+    color: #0d6efd;
+}
 
 body.light-mode .trilho {
     background-color: #201f1f;
@@ -158,15 +227,12 @@ body.dark-mode .trilho {
     border: solid black 1px;
 }
 
-
 #title2 {
     border-bottom: rgb(0, 132, 255) solid 2px;
     border-image: linear-gradient(to right, rgb(0, 132, 255), rgb(255, 255, 255)) 1;
 }
 
-
 #skills .card {
-
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -175,73 +241,32 @@ body.dark-mode .trilho {
     border-color: #ffffff !important;
 }
 
-.cor-php,
-body.light-mode h6.cor-php {
-    color: rebeccapurple !important;
+/* Mantém os cards de skills brancos no escuro e pretos no claro */
+#skills .cor-php,
+#skills .cor-c,
+#skills .cor-har,
+#skills .cor-py,
+#skills .cor-py-2,
+#skills .cor-s,
+#skills .cor-o,
+#skills .cor-f,
+#skills .cor-j,
+#skills .cor-a {
+    color: #ffffff;
 }
 
-.cor-c,
-body.light-mode h6.cor-c {
-    color: rgb(126, 2, 250) !important;
+body.light-mode #skills .cor-php,
+body.light-mode #skills .cor-c,
+body.light-mode #skills .cor-har,
+body.light-mode #skills .cor-py,
+body.light-mode #skills .cor-py-2,
+body.light-mode #skills .cor-s,
+body.light-mode #skills .cor-o,
+body.light-mode #skills .cor-f,
+body.light-mode #skills .cor-j,
+body.light-mode #skills .cor-a {
+    color: #000000 !important;
 }
-
-.cor-har,
-body.light-mode h6.cor-har {
-    color: rgb(211, 49, 49) !important;
-}
-
-/*Cor do Py*/
-
-.cor-py {
-    color: #3776ab !important;
-    /* Azul oficial */
-}
-
-.cor-py-2 {
-    color: #ffd43b !important;
-    /* Amarelo oficial */
-}
-
-/*Cores da palavra Python*/
-
-body.light-mode .cor-py,
-body.light-mode h6 .cor-py {
-    color: #0d6efd !important;
-    /* Azul com bom contraste */
-}
-
-body.light-mode .cor-py-2,
-body.light-mode h6 .cor-py-2 {
-    color: #b58900 !important;
-    /* Dourado escuro visível no branco */
-}
-
-
-.cor-s,
-body.light-mode h6.cor-s {
-    color: rgb(2, 250, 43) !important;
-}
-
-.cor-o,
-body.light-mode h6.cor-o {
-    color: rgb(2, 250, 176) !important;
-}
-
-.cor-f,
-body.light-mode h6.cor-f {
-    color: #f24e1e !important;
-}
-
-.cor-j,
-body.light-mode h6.cor-j {
-    color: rgb(221, 224, 7) !important;
-}
-
-.cor-a,
-body.light-mode h6.cor-a {
-    color: #0d6efd !important;
-}
-
 
 body.light-mode #btn_git,
 body.light-mode .btn {
@@ -260,7 +285,6 @@ body.light-mode .btn:hover {
 }
 
 .btn {
-
     padding: 8px 24px;
     font-size: 14px;
     font-weight: 500;
@@ -281,7 +305,6 @@ body.light-mode .btn:hover {
     transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-
 }
 
 .btn::before {
@@ -298,12 +321,10 @@ body.light-mode .btn:hover {
 }
 
 .btn:hover {
-
     color: #ffffff;
     transform: translateY(-5px);
     box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25);
     border-color: #ffffff;
-
 }
 
 .btn:hover::before {
@@ -315,15 +336,12 @@ body.light-mode .btn:hover {
 }
 
 #modal_contato {
-
     background-color: #121212;
     max-width: 1000px;
     width: 95vw;
     margin: auto;
     box-sizing: border-box;
-
 }
-
 
 #modal_contato::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
@@ -331,15 +349,13 @@ body.light-mode .btn:hover {
 }
 
 .hover-card {
-    transition: transform 0.2s ease, border-color 0.2s ease
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .hover-card:hover {
     transform: translateY(4px);
     border-color: #ffffff !important;
-    ;
 }
-
 
 #tel {
     color: #ffffff;
@@ -350,12 +366,10 @@ body.light-mode .btn:hover {
 }
 
 #fechar_modal {
-
     margin-top: 20%;
 }
 
 #insta {
-
     color: #ffffff;
 }
 
@@ -377,10 +391,8 @@ body.light-mode #modal_contato #fechar_modal:hover {
     color: #000000 !important;
     background-color: #ffffff;
     border-color: #0d6efd !important;
-
 }
 
-
 #rodape {
-    background-color: #121212
+    background-color: #121212;
 }

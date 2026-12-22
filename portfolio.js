@@ -1,86 +1,87 @@
 // import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
-// Modal:
+document.addEventListener('DOMContentLoaded', () => {
+    // Modal
+    const modal = document.getElementById('modal_contato');
+    const btnAbrir = document.getElementById('btn_contato');
+    const btnFechar = document.getElementById('fechar_modal');
 
-
-const modal = document.getElementById("modal_contato");
-const btn_abrir = document.getElementById("btn_contato");
-const btn_fechar = document.getElementById("fechar_modal");
-
-btn_abrir.onclick = function() {
-
-    modal.showModal();
-};
-
-btn_fechar.onclick = function() {
-
-    modal.close();
-};
-
-modal.addEventListener("click", (e) =>{
-
-    if (e.target === modal) {
-
-        modal.close()
-    }
-});
-
-
-// Modo claro / Escuro:
-
-const tema_btn = document.getElementById('trilho');
-const body = document.body;
-
-const salvar_tema = localStorage.getItem('tema');
-
-if (salvar_tema === 'light') {
-    body.classList.add('light-mode');
-    document.documentElement.setAttribute('data-bs-theme', 'light');
-}
-
-else{
-    document.documentElement.setAttribute('data-bs-theme', 'dark');
-}
-
-tema_btn.addEventListener('click', () => {
-    body.classList.toggle('light-mode');
-
-    const light_on = body.classList.contains('light-mode');
-
-    if (light_on) {
-        localStorage.setItem('tema', 'light');
-        document.documentElement.setAttribute('data-bs-theme', 'light');
+    if (modal && btnAbrir) {
+        btnAbrir.addEventListener('click', () => modal.showModal());
     }
 
-    else {
-        localStorage.setItem('theme', 'dark');
-        document.documentElement.setAttribute('data-bs-theme', 'dark');
+    if (modal && btnFechar) {
+        btnFechar.addEventListener('click', () => modal.close());
     }
-});
 
-
-
-// 3. Animação de Scroll
-function initScrollAnimation() {
-    const elementos = document.querySelectorAll('.revelar');
-    if (!elementos.length) return;
-
-    const observador = new IntersectionObserver((entradas) => {
-        entradas.forEach(entrada => {
-            if (entrada.isIntersecting) {
-                entrada.target.classList.add('ativo');
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.close();
             }
         });
-    }, {
-        threshold: 0.15
+    }
+
+    // Modo claro / escuro
+    const temaBtn = document.getElementById('trilho');
+    const iconeTrilho = document.getElementById('icone-trilho');
+    const body = document.body;
+
+    function aplicarTema(isLight) {
+        body.classList.toggle('light-mode', isLight);
+        body.classList.toggle('dark-mode', !isLight);
+        document.documentElement.setAttribute('data-bs-theme', isLight ? 'light' : 'dark');
+        localStorage.setItem('tema', isLight ? 'light' : 'dark');
+
+        if (iconeTrilho) {
+            iconeTrilho.className = isLight ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        }
+    }
+
+    const temaSalvo = localStorage.getItem('tema');
+    aplicarTema(temaSalvo === 'light');
+
+    if (temaBtn) {
+        temaBtn.addEventListener('click', () => {
+            const vaiParaClaro = !body.classList.contains('light-mode');
+            aplicarTema(vaiParaClaro);
+        });
+
+        temaBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const vaiParaClaro = !body.classList.contains('light-mode');
+                aplicarTema(vaiParaClaro);
+            }
+        });
+    }
+
+    // Animação gradual de Scroll + cascata nos cards de Skills
+    const elementos = document.querySelectorAll('.revelar');
+    const skillCols = document.querySelectorAll('#hab_container .col');
+
+    skillCols.forEach((col, index) => {
+        col.style.setProperty('--delay', `${index * 60}ms`);
     });
 
-    elementos.forEach(elemento => observador.observe(elemento));
-}
+    if (elementos.length) {
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (!entrada.isIntersecting) return;
 
-document.addEventListener('DOMContentLoaded', initScrollAnimation);
+                entrada.target.classList.add('ativo');
 
-if(entrada.isIntersecting){
-    entrada.target.classList.add('ativo');
-    observador.unobserve(entrada.target);
-}
+                if (entrada.target.id === 'skills') {
+                    skillCols.forEach((col) => col.classList.add('ativo'));
+                }
+
+                observador.unobserve(entrada.target);
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        elementos.forEach((elemento) => observador.observe(elemento));
+    }
+});
